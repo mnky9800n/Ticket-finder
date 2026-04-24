@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concert Finder — Never Miss a Show</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="container row">
+      <div class="logo">🎵 Concert Finder</div>
+      <nav><a href="/dashboard">My Dashboard</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Never miss a show from<br><span class="green">artists you already love</span></h1>
+        <p class="lead">
+          Connect your Spotify account and we'll email you every week with upcoming concerts
+          near you from artists in your listening history.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <span class="feat-icon">🎧</span>
+            <h3>Powered by your Spotify</h3>
+            <p>Scans your top artists, playlists, and recent plays — the deeper your history, the better.</p>
+          </div>
+          <div class="feature">
+            <span class="feat-icon">📍</span>
+            <h3>Local shows only</h3>
+            <p>Every result is near your city so every show is actually reachable.</p>
+          </div>
+          <div class="feature">
+            <span class="feat-icon">📧</span>
+            <h3>Weekly digest</h3>
+            <p>One email every Sunday with all upcoming shows in the next 30 days. No spam.</p>
+          </div>
+        </div>
+
+        <div class="card signup-card">
+          <h2>Get started — it's free</h2>
+
+          <div id="error-banner" class="banner banner-error" style="display:none;"></div>
+
+          <form id="signup-form">
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="location">Your city</label>
+              <input type="text" id="location" placeholder="Chicago, IL" required>
+              <small>We'll search for shows near this city</small>
+            </div>
+            <button type="submit" class="btn btn-green btn-full" id="submit-btn">
+              Sign Up &amp; Connect Spotify
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Concert Finder &bull; Powered by Spotify &amp; Ticketmaster</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+  <script>
+    const form = document.getElementById('signup-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const errBanner = document.getElementById('error-banner');
+      btn.disabled = true;
+      btn.textContent = 'Signing up…';
+      errBanner.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value,
+            location: document.getElementById('location').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errBanner.textContent = data.detail || 'Something went wrong';
+          errBanner.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Sign Up & Connect Spotify';
+          return;
+        }
+        window.location.href = '/auth/spotify';
+      } catch {
+        errBanner.textContent = 'Network error — please try again';
+        errBanner.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Sign Up & Connect Spotify';
+      }
+    });
+
+    // Show error from query param
+    const err = new URLSearchParams(location.search).get('error');
+    if (err) {
+      const b = document.getElementById('error-banner');
+      b.textContent = err === 'signup_first'
+        ? 'Please sign up before connecting Spotify.'
+        : `Error: ${err}`;
+      b.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

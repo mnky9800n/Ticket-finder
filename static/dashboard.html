@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Concert Finder</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="container row">
+      <div class="logo"><a href="/" class="logo-link">🎵 Concert Finder</a></div>
+      <nav class="row gap-sm">
+        <span id="nav-email" style="color:#aaa;font-size:.9rem;"></span>
+        <button class="btn btn-sm btn-outline-light" id="unsub-btn">Unsubscribe</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="container">
+
+      <div id="loading" class="empty-state" style="padding:80px 0;">
+        <span class="feat-icon">⏳</span>
+        <p>Loading your profile…</p>
+      </div>
+
+      <div id="not-authed" style="display:none;" class="center-wrap">
+        <div class="card signup-card">
+          <h2>You're not signed in</h2>
+          <p style="margin-bottom:20px;color:#555;">Create an account on the home page first.</p>
+          <a href="/" class="btn btn-green btn-full">Go to Sign Up</a>
+        </div>
+      </div>
+
+      <div id="dash" style="display:none;">
+        <div id="alert-area"></div>
+
+        <div class="dash-header">
+          <div>
+            <h1>Your Concert Dashboard</h1>
+            <p id="location-line" class="lead" style="margin-top:4px;"></p>
+          </div>
+          <div id="spotify-widget"></div>
+        </div>
+
+        <div class="two-col">
+          <!-- Artists -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Your Artists</h2>
+              <span id="artist-badge" class="badge"></span>
+            </div>
+            <div id="artists-wrap" class="chip-grid"></div>
+          </div>
+
+          <!-- Events -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Upcoming Shows Near You</h2>
+              <button id="refresh-btn" class="btn btn-sm btn-outline">Refresh</button>
+            </div>
+            <div id="events-wrap"></div>
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid #eee;">
+              <button id="digest-btn" class="btn btn-green btn-full">
+                Send Me Today's Digest
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Concert Finder &bull; Weekly digest sent every Sunday at 9 AM UTC</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+  <script>initDashboard();</script>
+</body>
+</html>
